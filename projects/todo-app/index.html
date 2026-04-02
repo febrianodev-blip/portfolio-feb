@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — To-Do App</title>
+
+  <!-- Google Fonts: Syne (display) + JetBrains Mono (mono accents) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =============================================
+       BACKGROUND DECORATION
+       Subtle grid lines + noise texture for depth
+  ============================================= -->
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- =============================================
+       APP WRAPPER — centers content, max-width container
+  ============================================= -->
+  <main class="app-wrapper">
+
+    <!-- ---- HEADER ---- -->
+    <header class="app-header">
+      <div class="header-left">
+        <span class="header-tag">[ TASKFLOW ]</span>
+        <h1 class="app-title">Your Tasks</h1>
+      </div>
+      <!-- Live counter updates dynamically via JS -->
+      <div class="task-counter" id="taskCounter">
+        <span id="activeCount">0</span>
+        <span class="counter-label">remaining</span>
+      </div>
+    </header>
+
+    <!-- ---- INPUT SECTION ---- -->
+    <!--
+      Primary action zone.
+      Validation: blocks empty + duplicate task names.
+    -->
+    <section class="input-section" aria-label="Add new task">
+      <div class="input-wrapper">
+        <input
+          type="text"
+          id="taskInput"
+          class="task-input"
+          placeholder="What needs to be done?"
+          maxlength="120"
+          autocomplete="off"
+          aria-label="Task description"
+        />
+        <span class="char-count" id="charCount">0 / 120</span>
+      </div>
+      <button class="add-btn" id="addBtn" aria-label="Add task">
+        <span class="btn-icon" aria-hidden="true">+</span>
+        <span class="btn-text">Add Task</span>
+      </button>
+    </section>
+
+    <!-- Validation error message -->
+    <div class="error-message" id="errorMessage" role="alert" aria-live="polite"></div>
+
+    <!-- ---- FILTER TABS ---- -->
+    <nav class="filter-nav" aria-label="Filter tasks">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="active">Active</button>
+      <button class="filter-btn" data-filter="completed">Completed</button>
+      <button class="clear-btn" id="clearCompleted" aria-label="Clear completed tasks">
+        Clear done
+      </button>
+    </nav>
+
+    <!-- ---- TASK LIST ---- -->
+    <!--
+      Tasks injected here by JS.
+      Empty state shown when nothing matches the filter.
+    -->
+    <section class="task-list-section" aria-label="Task list">
+      <ul class="task-list" id="taskList" role="list"></ul>
+
+      <div class="empty-state" id="emptyState" aria-live="polite">
+        <span class="empty-icon" aria-hidden="true">◎</span>
+        <p class="empty-title">Nothing here yet</p>
+        <p class="empty-sub">Add a task above to get started.</p>
+      </div>
+    </section>
+
+    <!-- ---- FOOTER ---- -->
+    <footer class="app-footer">
+      <span class="footer-note">Tasks persist in your browser via localStorage.</span>
+    </footer>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
